@@ -204,18 +204,19 @@ Penulis menyampaikan terima kasih kepada dosen pengampu mata kuliah Tata Tulis K
 
 [1] K. M. Toffaha, M. C. E. Simsekler, M. A. Omar, and I. ElKebbi, "Predicting patient no-shows using machine learning: A comprehensive review and future research agenda," *Intelligence-Based Medicine*, vol. 11, p. 100229, 2025. DOI: [10.1016/j.ibmed.2025.100229](https://doi.org/10.1016/j.ibmed.2025.100229).
 
-[2] S. Burlea, M. Al-Qurishi, and H. Al-Darrab, "From no-show prediction to operational action: A retrospective secondary analysis of calibrated, duration-weighted dental appointment prioritization," *Healthcare*, vol. 14, no. 2, pp. 112–128, 2026.
+[2] Ș. L. Burlea, C. G. Buzea, F. Nedeff, D. Mirilă, V. Nedeff, M. Agop, I. Nica, and G. G. Condurache, "From no-show prediction to operational action: A retrospective secondary analysis of calibrated, duration-weighted dental appointment prioritization," *Healthcare*, vol. 14, no. 2, pp. 112–128, 2026. DOI: [10.3390/healthcare14020112](https://doi.org/10.3390/healthcare14020112).
 
-[3] A. Özcan, "Threshold and calibration effects in medical machine learning," in *Proceedings of the International Conference on Advances in Artificial Intelligence (ACAI 2025)*, 2025, pp. 45–53.
+[3] H. Özcan, "Threshold and calibration effects in medical machine learning," in *Proceedings of the International Conference on Advances in Artificial Intelligence (ACAI 2025)*, 2025, pp. 45–53.
 
-[4] J. Carvalho, P. Pereira, and R. Sousa, "Predicting hospital appointment no-shows under class imbalance: A comparative study with SMOTE, cost-sensitive learning and post-hoc calibration," *Array*, vol. 21, p. 100341, 2026.
+[4] M. Carvalho, S. Cruz-Gomes, and A. Borges, "Predicting hospital appointment no-shows under class imbalance: A comparative study with SMOTE, cost-sensitive learning and post-hoc calibration," *Array*, vol. 31, p. 100996, 2026. DOI: [10.1016/j.array.2026.100996](https://doi.org/10.1016/j.array.2026.100996).
 
 [5] R. Blythe, R. Parsons, M. E. H. Ong, and A. G. Barnett, "Continuous predicted risks should be retained when deploying clinical prediction models," *Journal of Clinical Epidemiology*, vol. 188, p. 112009, 2025. DOI: [10.1016/j.jclinepi.2025.112009](https://doi.org/10.1016/j.jclinepi.2025.112009).
 
 [6] C. Gupta and A. Ramdas, "Online Platt scaling with calibeating," in *Proceedings of the 40th International Conference on Machine Learning (ICML)*, ser. Proceedings of Machine Learning Research (PMLR), vol. 202, 2023, pp. 11985–12005.
 
-[7] M. Deina, G. Zuccon, and F. Rossi, "Decision analysis framework for predicting no-shows to appointments using machine learning algorithms," *BMC Health Services Research*, vol. 24, no. 1, p. 312, 2024.
+[7] C. Deina, F. S. Fogliatto, G. J. C. da Silveira, and M. J. Anzanello, "Decision analysis framework for predicting no-shows to appointments using machine learning algorithms," *BMC Health Services Research*, vol. 24, no. 1, p. 37, 2024. DOI: [10.1186/s12913-023-10418-6](https://doi.org/10.1186/s12913-023-10418-6).
 
-[8] F. Oikonomidi, L. Baxter, and C. Free, "Predictive model-based interventions to reduce outpatient no-shows: A rapid systematic review," *Journal of the American Medical Informatics Association (JAMIA)*, vol. 30, no. 8, pp. 1412–1422, 2023.
+[8] T. Oikonomidi, G. Norman, L. McGarrigle, J. Stokes, S. N. van der Veer, and D. Dowding, "Predictive model-based interventions to reduce outpatient no-shows: A rapid systematic review," *Journal of the American Medical Informatics Association (JAMIA)*, vol. 30, no. 3, pp. 559–569, 2023. DOI: [10.1093/jamia/ocac242](https://doi.org/10.1093/jamia/ocac242).
 
-[9] R. Salazar, A. Perez, and C. Gomez, "Application of machine learning techniques to predict a patient's no-show in the healthcare sector," *Future Internet*, vol. 14, no. 1, p. 18, 2022.
+[9] L. H. A. Salazar, V. R. Q. Leithardt, W. D. Parreira, A. M. da Rocha Fernandes, J. L. V. Barbosa, and S. D. Correia, "Application of machine learning techniques to predict a patient's no-show in the healthcare sector," *Future Internet*, vol. 14, no. 1, p. 3, 2022. DOI: [10.3390/fi14010003](https://doi.org/10.3390/fi14010003).
+
