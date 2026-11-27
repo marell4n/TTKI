@@ -1,0 +1,5 @@
+model,split,threshold,base_rate,flagged_rate,brier_score,ece,pr_auc,roc_auc,precision_at_10pct,recall_at_10pct,precision_thr,recall_thr,f1_thr,tp,fp,tn,fn
+Baseline_LogisticRegression,Validation,0.5,0.1785,0.0033,0.1343,0.0215,0.3086,0.7183,0.3416,0.1913,0.4364,0.0081,0.0159,24,31,13588,2935
+Baseline_LogisticRegression,Test,0.5,0.1771,0.0028,0.1336,0.0229,0.3107,0.7197,0.3319,0.1873,0.383,0.0061,0.0121,18,29,13614,2918
+Baseline_RandomForest,Validation,0.5,0.1785,0.0,0.1335,0.0266,0.3139,0.7264,0.3524,0.1974,0.0,0.0,0.0,0,0,13619,2959
+Baseline_RandomForest,Test,0.5,0.1771,0.0,0.1326,0.0262,0.3253,0.7303,0.3802,0.2146,0.0,0.0,0.0,0,0,13643,2936
