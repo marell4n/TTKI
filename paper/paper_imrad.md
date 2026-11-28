@@ -14,13 +14,6 @@ Ketidakhadiran pasien tanpa pemberitahuan (*no-show*) pada layanan rawat jalan m
 
 ---
 
-## Abstract
-Patient no-shows in outpatient clinics reduce clinical resource utilization and inflict substantial operational costs. Most prior studies optimize global discrimination metrics (Accuracy, ROC-AUC) using the default 0.5 classification threshold and random data splitting, inducing temporal data leakage and disregarding real-world administrative intervention capacity constraints. This study evaluates the interplay between decision threshold optimization (unconstrained F1 vs. capacity-based 90th percentile) and post-hoc probability calibration (parametric Platt Scaling vs. non-parametric Isotonic Regression) under a strict 10% outreach capacity constraint using a leak-free chronological split (70% Train, 15% Validation, 15% Test) on 110,521 outpatient appointments in Vitória, Brazil. Experimental results show that the default 0.5 threshold fails on imbalanced data (flagged rate 0.0% for Random Forest). Unconstrained F1 tuning (thresholds 0.21–0.25) elevates F1 to 0.4117 but flags 45.1%–53.5% of appointments, drastically exceeding clinic outreach bandwidth. Conversely, capacity-based thresholding (0.3377 for Random Forest) tightly restricts interventions to 9.89% of appointments. Regarding calibration, Platt Scaling reduces the Expected Calibration Error (ECE) of Random Forest from 0.0262 to 0.0077 and Brier score from 0.1326 to 0.1319 while preserving rank-order invariance. Capacity-constrained prioritization achieves a Precision@10% of 38.02% and Recall@10% of 21.46% (capturing 38.0% of the theoretical maximum ceiling of 56.44%), yielding a 2.15-fold lift over the test set base rate (17.71%) and random selection.
-
-**Keywords:** *Patient No-Show Prediction*, *Probability Calibration*, *Platt Scaling*, *Isotonic Regression*, *Decision Thresholds*, *Capacity Constraints*, *Chronological Split*.
-
----
-
 ## 1. Pendahuluan (Introduction)
 
 Ketidakhadiran pasien rawat jalan tanpa konfirmasi pembatalan (*medical appointment no-show*) merupakan permasalahan kronis dalam manajemen pelayanan kesehatan global. Dampaknya mencakup waktu dokter yang tidak termanfaatkan, kapasitas ruang periksa menganggur, peningkatan waktu tunggu antrean pasien lain, serta kerugian finansial fasilitas kesehatan [1]. Kemajuan *Machine Learning* (ML) telah mendorong lahirnya berbagai model prediksi risiko *no-show*. Namun, tinjauan sistematis komprehensif terbaru oleh Toffaha et al. (2025) terhadap 52 publikasi mencatat bahwa mayoritas studi terdahulu memiliki kelemahan metodologis mendasar: dominasi evaluasi berbasis metrik diskriminasi global (*Accuracy* dan ROC-AUC) pada ambang batas klasifikasi standar 0,5, penggunaan skema pembagian data acak (pemisahan acak (random split)), serta pengabaian integrasi sistem prediksi terhadap alur kerja dan keterbatasan sumber daya nyata fasilitas kesehatan [1].
@@ -33,10 +26,10 @@ Kelemahan-kelemahan tersebut menimbulkan tiga kesenjangan riset (*research gaps*
 Untuk menjembatani kesenjangan tersebut, penelitian ini merumuskan **Research Question (RQ)**:
 > *Bagaimana pengaruh optimasi decision threshold (berbasis F1 vs kuota kapasitas persentil ke-90) dan post-hoc probability calibration (Platt Scaling parametrik vs Isotonic Regression non-parametrik) terhadap kualitas prioritisasi pasien berisiko no-show (Precision@10%, Recall@10%, PR-AUC) serta reliabilitas estimasi probabilitas (Brier score, ECE) ketika kapasitas intervensi pengingat dibatasi pada 10% janji temu teratas dengan protokol chronological split?*
 
-Penelitian ini menguji tiga hipotesis terarah:
-* **H1 (Pergeseran Ambang Keputusan vs Kapasitas):** Optimasi *decision threshold unconstrained* untuk memaksimalkan F1 pada data validasi akan secara signifikan meningkatkan Recall dan F1 dibandingkan ambang standar 0,5, namun akan menandai proporsi pasien yang melebihi kapasitas operasional (45%–53%), sehingga memerlukan *capacity-based threshold* (persentil ke-90) agar selaras dengan kuota intervensi 10% klinik.
-* **H2 (Sifat Matematis Kalibrasi Probabilitas):** Penerapan kalibrasi probabilitas pasca-pelatihan (post-hoc calibration) pada data validasi terpisah akan memperbaiki keandalan estimasi probabilitas risiko (menurunkan Brier score dan *Expected Calibration Error (ECE)*). *Platt Scaling* bersifat monotonik ketat sehingga urutan peringkat risiko pasien tidak berubah (Precision@10%, Recall@10%, dan PR-AUC identik dengan model tanpa kalibrasi), sedangkan *Isotonic Regression* menghasilkan fungsi bertangga (*stepwise*) yang memicu nilai probabilitas kembar (*ties*) sehingga memerlukan aturan pemutus nilai kembar (*tie-breaking*).
-* **H3 (Efisiensi Prioritisasi Kuota Terbatas):** Pemilihan 10% pasien berisiko tertinggi menghasilkan konsentrasi deteksi *no-show* (Precision@10%) sekitar 1,9x hingga 2,15x lipat lebih tinggi dibandingkan laju dasar janji temu mangkir pada data uji (~17,7%) maupun pemilihan acak (*random baseline*).
+Penelitian ini menguji tiga hipotesis:
+* **H1 (Trade-off Ambang vs Kapasitas):** Optimasi F1 pada data validasi akan meningkatkan Recall namun menghasilkan proporsi intervensi yang melampaui kapasitas operasional (45%–53%), sehingga memerlukan ambang berbasis kapasitas (*capacity-based threshold*, persentil ke-90) agar selaras dengan kuota 10% staf klinik.
+* **H2 (Invarian vs Step-Ties Kalibrasi):** Kalibrasi probabilitas pasca-pelatihan memperbaiki reliabilitas estimasi risiko (menurunkan ECE dan Brier score); Platt Scaling bersifat monotonik ketat sehingga urutan peringkat risiko tetap invarian, sedangkan Isotonic Regression menghasilkan fungsi bertangga yang memicu nilai probabilitas kembar (*ties*).
+* **H3 (Efisiensi Prioritisasi Kuota):** Prioritisasi pasien berisiko pada kuota 10% teratas menghasilkan konsentrasi presisi (Precision@10%) minimal 2x lipat lebih tinggi dibandingkan laju dasar (*base rate*) maupun pemilihan acak.
 
 ---
 
@@ -76,7 +69,10 @@ Tiga skenario variasi terkontrol dievaluasi:
   * *Skenario A2 (Capacity-based 90th Percentile):* Menetapkan ambang batas pada persentil ke-90 probabilitas terprediksi set Validation, sehingga model secara tepat menandai 10% janji temu berisiko tertinggi.
 * **Skenario B (Post-Hoc Probability Calibration):**
   * *Platt Scaling (Sigmoid):* Penyesuaian parametrik logistik pada probabilitas mentah:
-    P(y = 1 | f) = 1 / [1 + exp(A · f + B)]
+    
+
+$$\text{Persamaan (1): } P(y = 1 \mid f) = \frac{1}{1 + \exp(A \cdot f + B)}$$
+
   * *Isotonic Regression:* Estimasi non-parametrik monotonik bertangga (*piecewise constant*).
   * Kedua kalibrator di-*fit* eksklusif pada set Validation lalu dievaluasi pada set Test.
 * **Skenario C (Capacity-Constrained Outreach@10%):** Mensimulasikan staf klinik yang hanya sanggup melakukan intervensi pengingat pada kuota 10% pasien berisiko tertinggi (k = k = 10% x 16.579 = 1.657 janji temu) berdasarkan pemeringkatan probabilitas prediksi, dibandingkan terhadap pemilihan acak (*Random Baseline*).
@@ -86,7 +82,10 @@ Metrik yang dievaluasi mencakup:
 1. **Kapasitas Intervensi Terbatas:** Precision@10% (proporsi pasien yang benar-benar mangkir dari 10% janji temu yang diintervensi) dan Recall@10% (proporsi total kasus mangkir yang berhasil dijangkau oleh kuota 10%).
 2. **Kinerja Diskriminasi:** PR-AUC (Area di Bawah Kurva Precision-Recall, metrik utama untuk kelas tidak seimbang [4]) dan ROC-AUC.
 3. **Reliabilitas Kalibrasi Probabilitas:** *Brier Score* (rata-rata kuadrat selisih antara probabilitas prediksi dan label biner aktual) serta Expected Calibration Error (ECE) dengan strategi *quantile binning* [3, 4, 6]:
-   ECE = Σ (N_b / N) · |acc(b) - conf(b)|
+   
+
+$$\text{Persamaan (2): } \text{ECE} = \sum_{b=1}^{B} \frac{N_b}{N} |\text{acc}(b) - \text{conf}(b)|$$
+
 4. **Metrik Klasifikasi Ambang Batas:** *Precision*, *Recall*, *F1-score*, dan *Flagged Rate* (proporsi pasien yang ditandai positif oleh ambang batas).
 
 ---
@@ -166,7 +165,10 @@ Sebagai pembanding, *Random Baseline* (staf memilih 10% janji temu secara acak t
    * *Invarian Matematis Platt Scaling:* Tabel 2 memperlihatkan secara gamblang bahwa nilai Precision@10% (0,3802), Recall@10% (0,2146), dan PR-AUC (0,3253) pada Random Forest **sama persis** sebelum dan sesudah Platt Scaling. Hal ini secara matematis konsisten dengan sifat fungsi logistik skalar satu variabel yang bersifat monotonik ketat: urutan peringkat probabilitas antar-pasien tidak berubah sama sekali, sehingga metrik pemeringkatan murni tetap invarian. Manfaat utama Platt Scaling murni terletak pada perbaikan akurasi nilai probabilitas (penurunan drastis ECE dari 0,0262 ke 0,0077) [5, 6].
    * *Dampak Bertangga Isotonic Regression:* Berbeda dengan Platt Scaling, Isotonic Regression menghasilkan fungsi bertangga non-parametrik yang memicu nilai probabilitas kembar (*ties*). Pada batas pemotongan top-10%, sejumlah observasi memiliki skor terkalibrasi yang identik, sehingga metrik pemeringkatan sedikit bergeser (Precision@10% turun tipis dari 0,3802 ke 0,3730). Hal ini mengindikasikan bahwa untuk tugas pemeringkatan murni, Platt Scaling lebih aman daripada Isotonic Regression karena mempertahankan kestabilan urutan risiko asli.
 3. **Dukungan Penuh terhadap H3 (Efisiensi Prioritisasi Kuota):** Prioritisasi top-10% pasien menghasilkan Precision@10% sebesar 38,02% (2,15x lift di atas *base rate* 17,71%). Dalam konteks batas teoretis, memilih 1.657 janji temu dari total 2.936 kasus mangkir aktual menempatkan batas atas teoretis maksimal (*theoretical ceiling*) Recall@10% pada angka:
-   Batas Maksimal Recall@10% = 1.657 / 2.936 ≈ 56,44%
+   
+
+$$\text{Persamaan (3): } \text{Recall}_{\max} = \frac{1.657}{2.936} \approx 56,44\%$$
+
    Capaian Recall@10% sebesar 21,46% berarti model berhasil menangkap **38,0% dari seluruh potensi maksimal yang secara matematis mungkin diraih** pada kuota intervensi 10%.
 
 ### 4.2 Implikasi Manajerial Pelayanan Kesehatan
