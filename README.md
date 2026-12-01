@@ -123,33 +123,7 @@ Semua grafik visualisasi akan otomatis tersimpan dalam folder `figures/` dengan 
 
 ---
 
-## 6. Cara Push ke GitHub
-
-Inisialisasi git dan unggah repositori ke akun GitHub Anda:
-
-```bash
-# Inisialisasi Git
-git init
-
-# Tambahkan seluruh berkas
-git add .
-
-# Buat commit awal
-git commit -m "feat: inisialisasi repositori proyek TTKI prediksi no-show janji temu medis"
-
-# Ubah branch utama menjadi main
-git branch -M main
-
-# Hubungkan dengan remote repository GitHub Anda (ganti URL di bawah)
-git remote add origin https://github.com/<USERNAME-ANDA>/<NAMA-REPO-ANDA>.git
-
-# Push ke GitHub
-git push -u origin main
-```
-
----
-
-## 7. Atribusi dan Integritas Ilmiah
+## 6. Atribusi dan Integritas Ilmiah
 
 - **Dataset Asli:** Joni Arroba, *Medical Appointment No Shows* (Kaggle Dataset, Lisensi CC0: Public Domain).
 - **Rujukan Literatur Utama:** Toffaha, K. et al. (2025). *Predicting patient no-shows using machine learning: A comprehensive review and future research agenda*. Intelligence-Based Medicine, 11, 100229. [DOI: 10.1016/j.ibmed.2025.100229](https://doi.org/10.1016/j.ibmed.2025.100229).
