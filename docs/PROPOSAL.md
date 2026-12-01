@@ -15,7 +15,7 @@
   1. [Nama Anggota 1] - [NRP 1]
   2. [Nama Anggota 2] - [NRP 2]
   3. [Nama Anggota 3] - [NRP 3]
-- **Tautan Repositori GitHub:** `https://github.com/marell4n/TTKI` (atau repositori kelompok Anda)
+- **Tautan Repositori GitHub:** `https://github.com/marell4n/TTKI` (tag rilis `v1.0.0`)
 
 ---
 

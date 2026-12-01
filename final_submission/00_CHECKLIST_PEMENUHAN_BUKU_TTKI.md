@@ -2,7 +2,7 @@
 
 **Topik:** P5 – *Health Information System: Medical Appointment No-Show Prediction*  
 **Mata Kuliah:** Tata Tulis Karya Ilmiah (TTKI) — Semester 5, D4 Teknik Informatika PENS  
-**Repositori & Paket Final:** Terverifikasi lengkap pada 1 Desember 2026  
+**Repositori & Paket Final:** `https://github.com/marell4n/TTKI` (tag `v1.0.0`) — Terverifikasi lengkap pada 1 Desember 2026  
 
 ---
 

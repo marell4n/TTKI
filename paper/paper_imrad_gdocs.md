@@ -31,7 +31,7 @@ Penelitian ini menguji tiga hipotesis:
 ## 2. Metodologi Penelitian (Methods)
 
 ### 2.1 Dataset dan Audit Kualitas Data
-Dataset bersumber dari repositori publik *Medical Appointment No Shows* (110.527 pendaftaran janji temu di Vitória, Brasil, periode 29 April – 8 Juni 2016, lisensi CC0: Public Domain) [1, 9]. Audit data mengidentifikasi 6 anomali domain: 1 baris usia negatif (`Age = -1`) dan 5 baris tanggal janji mendahului tanggal pendaftaran (`AppointmentDay < ScheduledDay`). Seluruh anomali dibersihkan, menghasilkan **110.521 baris observasi bersih** dengan laju dasar *no-show* agregat 20,19% (22.314 mangkir; 88.207 hadir).
+Dataset bersumber dari repositori publik *Medical Appointment No Shows* (110.527 pendaftaran janji temu di Vitória, Brasil, periode 29 April – 8 Juni 2016, lisensi CC0: Public Domain) [1, 9]. Audit data mengidentifikasi 6 anomali domain: 1 baris usia negatif (`Age = -1`) dan 5 baris tanggal janji mendahului tanggal pendaftaran (`AppointmentDay < ScheduledDay`). Seluruh anomali dibersihkan, menghasilkan **110.521 baris observasi bersih** dengan laju dasar *no-show* agregat 20,19% (22.314 mangkir; 88.207 hadir). Seluruh kode sumber, notebook eksperimen, dan skrip reproduksi tersedia pada repositori GitHub kelompok (`https://github.com/marell4n/TTKI`, tag rilis `v1.0.0`).
 
 ### 2.2 Protokol Pemisahan Kronologis (Anti-Data Leakage)
 Atribut identitas (`PatientId`, `AppointmentID`) dieliminasi guna mencegah kebocoran identitas (*identity leakage*). Data diurutkan secara temporal (`AppointmentDay` \rightarrow `ScheduledDay` \rightarrow `AppointmentID`) dan dibagi menjadi tiga himpunan kronologis:
