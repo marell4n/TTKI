@@ -50,7 +50,7 @@ Fitur turunan disusun tanpa menyertakan informasi masa depan:
 * `same_day_appointment`: Variabel indikator biner bernilai 1 jika `lead_time_days` = 0.
 
 ### 2.4 Model dan Skenario Eksperimen
-Dua model dasar dievaluasi: **Logistic Regression** (model linier terkalibrasi alami) dan **Random Forest** ($n\_estimators=200$, $max\_depth=12$, $min\_samples\_leaf=5$, model ensemble non-linier terdepan pada literatur [1]). Tiga skenario variasi dievaluasi:
+Seluruh fitur numerik distandardisasi menggunakan `StandardScaler`, sedangkan fitur kategorikal di-encode menggunakan `OneHotEncoder(handle_unknown="ignore")` yang hanya di-*fit* pada Training set (`SEED=42`). Dua model dasar dievaluasi: **Logistic Regression** (`max_iter=1000`, tanpa `class_weight="balanced"` agar probabilitas awal tetap terkalibrasi terhadap *base rate* alami) sebagai model linier, dan **Random Forest** (`n_estimators=200`, `max_depth=12`, `min_samples_leaf=5`) sebagai model *ensemble* non-linier terdepan pada literatur [1]. Tiga skenario variasi dievaluasi:
 * **Baseline:** Ambang batas klasifikasi default 0,5 tanpa kalibrasi pasca-pelatihan.
 * **Skenario A (Penalaan Ambang Keputusan):** 
   * *Skenario A1 (F1-Tuned):* Ambang pencari F1 maksimum pada Validation set.
@@ -67,8 +67,9 @@ Dua model dasar dievaluasi: **Logistic Regression** (model linier terkalibrasi a
 2. **Kinerja Prioritisasi Kuota Staf 10%:**
    * $\text{Precision@10\%}$: Proporsi pasien yang benar-benar mangkir dari 1.657 pasien teratas (*tie-breaking* deterministik `seed=42` dengan *jitter* $10^{-9}$ pada fungsi `precision_recall_at_k` untuk mengatasi nilai kembar *Isotonic*).
    * $\text{Recall@10\%}$: Proporsi total kasus mangkir (dari 2.936 kasus) yang berhasil dijaring oleh kuota 10%.
-   * $\text{Lift}$: Rasio perbandingan presisi model terhadap laju dasar (*base rate*) Test set (17,71%).
-   * $\text{PR-AUC}$: Area di bawah kurva *Precision-Recall* sebagai metrik pemeringkatan global pada data tidak seimbang.
+   * $\text{Lift}$: Rasio perbandingan presisi model terhadap laju dasar (*base rate*) Test set (17,71%):
+     $$\text{Persamaan (4): } \text{Lift@10\%} = \frac{\text{Precision@10\%}}{\text{Base\_Rate}}$$
+   * $\text{PR-AUC}$ & $\text{ROC-AUC}$: Area di bawah kurva *Precision-Recall* dan *ROC* sebagai tolok ukur pemeringkatan global pada data tidak seimbang.
 
 ---
 
@@ -99,7 +100,18 @@ Tabel 1 menyajikan rangkuman komparatif seluruh model dan skenario pada data uji
 | Random Forest + Platt Scaling | 0,5000 | 0,1319 | 0,0077 | 0,3253 | 0,3802 | 0,2146 | 2,15x |
 | Random Forest + Isotonic | 0,5000 | 0,1317 | 0,0070 | 0,3162 | 0,3730 | 0,2105 | 2,11x |
 
-Pada ambang batas default 0,5, Random Forest gagal mendeteksi kelas minoritas (*flagged rate* 0,0%, Recall 0,0). Optimasi F1 menurunkan ambang ke 0,2100 (LR) dan 0,2500 (RF), mendongkrak F1 ke 0,4057 dan 0,4117, namun menandai 53,45% (LR) dan 45,14% (RF) pasien—mustahil ditangani staf klinik. Ambang berbasis kapasitas persentil ke-90 (0,3612 pada LR dan 0,3377 pada RF) berhasil menyelaraskan intervensi tepat pada 10,01% (LR) dan 9,89% (RF) pasien berisiko tertinggi.
+Pada ambang batas default 0,5, Random Forest gagal total mendeteksi kelas minoritas (*flagged rate* 0,00%, Recall 0,0000, F1 0,0000), sedangkan Logistic Regression hanya menandai 0,28% pasien (47 dari 16.579 janji temu; F1 0,0121). Sebaliknya, optimasi F1 menurunkan ambang ke 0,2100 (LR) dan 0,2500 (RF), mendongkrak F1 ke 0,4057 dan 0,4117 serta Recall ke 81,51% dan 73,06%, namun menandai 53,45% (8.862 pasien) dan 45,14% (7.484 pasien)—mustahil ditangani staf klinik. Ambang berbasis kapasitas persentil ke-90 (0,3612 pada LR dan 0,3377 pada RF) berhasil menyelaraskan intervensi tepat pada 10,01% (1.659 pasien) dan 9,89% (1.640 pasien) berisiko tertinggi. Dari sisi diskriminasi global, Random Forest mencatat ROC-AUC 0,7303 dan PR-AUC 0,3253 (unggul dibanding Logistic Regression dengan ROC-AUC 0,7197 dan PR-AUC 0,3107). Perbandingan beban intervensi antar-ambang dirangkum pada Tabel 2.
+
+**Tabel 2: Dampak Pemilihan Ambang Keputusan terhadap Beban Intervensi dan Kinerja Klasifikasi (Test Set, N = 16.579)**
+
+| Model & Skenario Ambang | Ambang | Flagged Rate | Pasien Ditandai (TP+FP) | TP / FP | Presisi Ambang | Recall Ambang | F1-Score |
+|---|---|---|---|---|---|---|---|
+| Logistic Regression (Baseline) | 0,5000 | 0,28% | 47 | 18 / 29 | 0,3830 | 0,0061 | 0,0121 |
+| Logistic Regression (F1-Tuned) | 0,2100 | 53,45% | 8.862 | 2.393 / 6.469 | 0,2700 | 0,8151 | 0,4057 |
+| Logistic Regression (Kapasitas 10%) | 0,3612 | 10,01% | 1.659 | 551 / 1.108 | 0,3321 | 0,1877 | 0,2398 |
+| Random Forest (Baseline) | 0,5000 | 0,00% | 0 | 0 / 0 | 0,0000 | 0,0000 | 0,0000 |
+| Random Forest (F1-Tuned) | 0,2500 | 45,14% | 7.484 | 2.145 / 5.339 | 0,2866 | 0,7306 | 0,4117 |
+| Random Forest (Kapasitas 10%) | 0,3377 | 9,89% | 1.640 | 623 / 1.017 | 0,3799 | 0,2122 | 0,2723 |
 
 ### 3.3 Dampak Kalibrasi Probabilitas Pasca-Pelatihan
 Penerapan *Platt Scaling* pada Random Forest menurunkan ECE secara drastis dari 0,0262 menjadi 0,0077 (penurunan error kalibrasi 70,6%) dan menurunkan *Brier score* dari 0,1326 ke 0,1319. *Isotonic Regression* menurunkan ECE lebih jauh ke 0,0070. Gambar 2 memperlihatkan bagaimana kurva kalibrasi terkalibrasi berimpit rapat dengan garis ideal diagonal.
@@ -124,10 +136,10 @@ Pada simulasi alokasi kuota 10% teratas ($k = 1.657$ panggilan), Random Forest m
    Capaian Recall@10% sebesar 21,46% berarti model telah berhasil merebut **38,0% dari seluruh potensi maksimal yang secara fisik mungkin diraih** pada kuota intervensi 10%.
 
 ### 4.2 Implikasi Manajerial Pelayanan Kesehatan
-Sistem pendukung keputusan ini memberikan efisiensi operasional yang nyata: dengan membatasi intervensi pengingat hanya pada 10% janji temu teratas, staf klinik berhasil mengidentifikasi 630 pasien yang berisiko mangkir setiap pekannya. Kuota panggilan ini sangat terukur dan tidak menimbulkan kelebihan beban kerja (*burnout*) bagi petugas administrasi rumah sakit.
+Sistem pendukung keputusan ini memberikan efisiensi operasional yang terukur pada skala beban kerja klinik. Pada rentang Test set ($N = 16.579$ janji temu dalam periode sekitar satu pekan), strategi optimasi *F1-Tuned* akan memaksa staf administrasi menghubungi **7.484 hingga 8.862 pasien** (45%–53% dari seluruh jadwal), yang secara operasional mustahil dijalankan oleh tim layanan klinik dan berisiko memicu kelelahan kerja (*burnout*). Sebaliknya, dengan membatasi intervensi pengingat pada kuota 10% teratas ($k = 1.657$ panggilan berdasarkan peringkat risiko, atau $1.640$ panggilan pada ambang kapasitas $0,3377$), staf klinik tetap berhasil mengidentifikasi **630 pasien mangkir** secara pemeringkatan (623 pasien pada ambang tetap $0,3377$)—lebih dari dua kali lipat dibandingkan seleksi acak yang hanya menjaring 294 pasien. Pendekatan ini sejalan dengan temuan Burlea et al. (2026) bahwa alokasi pengingat berbasis kapasitas terbatas mampu memaksimalkan pengurangan slot kosong tanpa membebani sumber daya manusia rumah sakit [2].
 
 ### 4.3 Audit Keadilan Algoritmik dan Non-Kausalitas
-Penggunaan variabel bantuan sosial (`Scholarship` / *Bolsa Família*) diaudit untuk menjamin keadilan algoritmik. Model ini secara ketat difungsikan sebagai alat alokasi bantuan pengingat suportif, dan tidak boleh dijadikan dasar pembatalan sepihak atau pembatasan akses layanan medis bagi kelompok sosio-ekonomi rentan. Selain itu, fitur `SMS_received` diposisikan murni sebagai fitur prediktif observasional, bukan sebagai kesimpulan uji kausal [8].
+Penggunaan variabel bantuan sosial (`Scholarship` / program *Bolsa Família*) diaudit secara khusus untuk menjamin keadilan algoritmik agar model tidak memperlebar kesenjangan akses layanan kesehatan. Oleh karena itu, skor risiko model secara ketat difungsikan sebagai **alat alokasi intervensi suportif** (seperti panggilan konfirmasi proaktif atau pengiriman pengingat ramah), dan tidak boleh dijadikan dasar pembatalan sepihak, penalti, maupun pembatasan akses layanan medis bagi kelompok sosio-ekonomi rentan. Selain itu, sebagaimana ditegaskan dalam tinjauan sistematis Oikonomidi et al. (2023), fitur `SMS_received` dalam dataset historis ini diposisikan murni sebagai fitur prediktif observasional dan bukan kesimpulan uji efek kausal pengiriman SMS terhadap kehadiran pasien [8].
 
 ### 4.4 Keterbatasan Penelitian
 1. Rentang waktu observasi dataset mencakup 6 pekan, sehingga dinamika musiman (*seasonal drift*) belum teramati [1].
