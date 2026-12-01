@@ -24,8 +24,19 @@ Repositori proyek akhir mata kuliah **Tata Tulis Karya Ilmiah (TTKI)** — Semes
 ├── requirements.txt
 ├── README.md
 ├── docs/
-│   ├── LITERATURE_MATRIX.md      # Matriks sintesis 9 artikel ilmiah (5 kolom)
-│   └── PROPOSAL.md               # Proposal ringkas format Lampiran A
+│   ├── LITERATURE_MATRIX.md              # Matriks sintesis 9 artikel ilmiah (5 kolom)
+│   ├── MATRIKS_LITERATUR.csv             # Ekspor CSV Matriks Sintesis (Bab 4.3 & 10.1)
+│   ├── MATRIKS_LITERATUR.xlsx            # Ekspor Excel Matriks Sintesis (Bab 4.3 & 10.1)
+│   ├── PROPOSAL.md                       # Ringkasan proposal akademik (Lampiran A)
+│   ├── PROPOSAL_FULL_WITH_MATRIX.md      # Proposal Lampiran A lengkap (12 komponen) + Matriks
+│   └── ACADEMIC_INTEGRITY_AND_CONTRIBUTION.md # Integritas, Transparansi AI, & Kontribusi
+├── paper/
+│   ├── paper_imrad.md                    # Artikel ilmiah format IMRAD (sumber utama)
+│   ├── paper_imrad_final_8pages.pdf      # Artikel ilmiah siap cetak (rentang 6-8 halaman)
+│   ├── PEER_REVIEW.md                    # Lembar Peer Review Silang (Bab 8.2, no. 8-13)
+│   ├── RESPONSE_TO_REVIEWERS.md          # Tabel Respons Penulis (Bab 8.2)
+│   └── minggu5_peer_review_dan_respon.md # Kompilasi lengkap luaran Minggu 5
+├── final_submission/                     # Paket berkas final siap kumpul (Bab 10.1)
 ├── data/
 │   ├── README.md                 # Provenance dataset, URL resmi, lisensi
 │   └── KaggleV2-May-2016.csv     # File CSV lokal (diabaikan git via .gitignore)
@@ -142,4 +153,4 @@ git push -u origin main
 
 - **Dataset Asli:** Joni Arroba, *Medical Appointment No Shows* (Kaggle Dataset, Lisensi CC0: Public Domain).
 - **Rujukan Literatur Utama:** Toffaha, K. et al. (2025). *Predicting patient no-shows using machine learning: A comprehensive review and future research agenda*. Intelligence-Based Medicine, 11, 100229. [DOI: 10.1016/j.ibmed.2025.100229](https://doi.org/10.1016/j.ibmed.2025.100229).
-- **Integritas Metodologis:** Repositori ini menerapkan protokol *chronological split* untuk mencegah kebocoran temporal (*temporal leakage*), mengisolasi transformer dan kalibrator hanya pada Train/Validation, serta melaporkan seluruh metrik secara transparan tanpa klaim kausalitas semu pada data observasional.
+- **Atribusi & Integritas Ilmiah:** Seluruh metrik di `results/` dieksekusi langsung dari data Kaggle asli dengan `SEED=42`. Bantuan Scopus AI (pencarian awal) dan AI generatif (penyuntingan/kode) dilaporkan transparan di `docs/ACADEMIC_INTEGRITY_AND_CONTRIBUTION.md` sesuai Bab 1 & Bab 3.5 Buku Petunjuk TTKI, dan seluruh 9 rujukan serta hasil komputasi telah diverifikasi mandiri oleh penulis.

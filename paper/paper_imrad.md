@@ -62,10 +62,10 @@ Dua model dasar dievaluasi: **Logistic Regression** (model linier terkalibrasi a
 * **Skenario C (Simulasi Alokasi Kuota 10%):** Memilih $k = 1.657$ pasien teratas pada Test set ($10\% \times 16.579$) berdasarkan peringkat skor probabilitas terkalibrasi.
 
 ### 2.5 Metrik Evaluasi Berorientasi Kapasitas
-1. **Reliabilitas Kalibrasi:** *Brier Score* dan *Expected Calibration Error* (ECE) dengan 10 keranjang berbasis kuantil (*quantile binning*):
+1. **Reliabilitas Kalibrasi:** *Brier Score* dan *Expected Calibration Error* (ECE) dengan 10 keranjang seragam (*uniform binning*) pada fungsi `expected_calibration_error` di `src/evaluation.py`, sedangkan kurva reliabilitas (Gambar 2) menggunakan *quantile binning* (`strategy='quantile'`) agar ekor probabilitas tinggi memiliki sampel seimbang:
    $$\text{Persamaan (2): } \text{ECE} = \sum_{b=1}^{B} \frac{N_b}{N} |\text{acc}(b) - \text{conf}(b)|$$
 2. **Kinerja Prioritisasi Kuota Staf 10%:**
-   * $\text{Precision@10\%}$: Proporsi pasien yang benar-benar mangkir dari 1.657 pasien yang diintervensi staf.
+   * $\text{Precision@10\%}$: Proporsi pasien yang benar-benar mangkir dari 1.657 pasien teratas (*tie-breaking* deterministik `seed=42` dengan *jitter* $10^{-9}$ pada fungsi `precision_recall_at_k` untuk mengatasi nilai kembar *Isotonic*).
    * $\text{Recall@10\%}$: Proporsi total kasus mangkir (dari 2.936 kasus) yang berhasil dijaring oleh kuota 10%.
    * $\text{Lift}$: Rasio perbandingan presisi model terhadap laju dasar (*base rate*) Test set (17,71%).
    * $\text{PR-AUC}$: Area di bawah kurva *Precision-Recall* sebagai metrik pemeringkatan global pada data tidak seimbang.

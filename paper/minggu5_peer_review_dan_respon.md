@@ -10,102 +10,98 @@
 
 ---
 
-## BAGIAN 1: LEMBAR PEER REVIEW SILANG
+## BAGIAN 1: LEMBAR PEER REVIEW SILANG (BAB 8.2)
 
-> Menjawab pertanyaan wajib rubrik Bab 8.2 (nomor 8–13) secara eksplisit berdasarkan pembacaan naskah.
+> Checklist wajib rubrik penilaian Bab 8.2 (pertanyaan nomor 8–13) berdasarkan audit naskah artikel ilmiah IMRAD dan repositori GitHub.
 
-| No. | Pertanyaan Review | Jawaban | Bukti / Lokasi dalam Naskah |
+| No. | Pertanyaan Review (Bab 8.2) | Jawaban | Bukti / Lokasi Verifikasi |
 |---|---|---|---|
-| 8 | Apakah research question spesifik, jawabannya didukung hasil eksperimen? | **Ya** | RQ dirumuskan eksplisit pada Subbab 1 (Pendahuluan). Jawaban terbukti melalui Tabel 1 (11 skenario model, Precision@10%, Recall@10%, Lift, ECE) dan Subbab 4.1 (pembuktian H1, H2, H3 dengan data numerik). |
-| 9 | Apakah literature review benar-benar menunjukkan gap atau hanya merangkum paper? | **Ya — menunjukkan gap** | Tiga gap metodologis diidentifikasi secara eksplisit di Subbab 1: (1) temporal leakage akibat random split, (2) absensi riset berbasis kuota kapasitas, (3) pemisahan kalibrasi dan ambang operasional. Disintesis dari 9 jurnal bereputasi [1]–[9]. |
-| 10 | Apakah pembagian train/validation/test mencegah kebocoran data? | **Ya** | Subbab 2.2 mendeskripsikan protokol chronological split (70%/15%/15%) dengan urutan temporal ketat. Preprocessor (StandardScaler, OneHotEncoder) dan kalibrator (Platt, Isotonic) difit hanya pada Train/Validation, tidak pernah melihat Test set. Diagram Alir 1 memvisualisasikan isolasi penuh. |
-| 11 | Apakah eksperimen dapat diulang di instruksi GitHub tanpa menebak parameter? | **Ya** | README.md memuat instruksi instalasi dependensi (`requirements.txt`), perintah eksekusi (`python run_experiments.py`), dan seed terkunci (`seed=42`). Semua parameter model (n_estimators=200, max_depth=12, min_samples_leaf=5) tercantum di Subbab 2.4 dan di kode sumber `src/`. |
-| 12 | Apakah Discussion membahas hasil yang tidak sesuai harapan dan limitations? | **Ya** | Subbab 4.4 (Keterbatasan) mendokumentasikan 3 keterbatasan: (1) rentang waktu observasi hanya 6 pekan, (2) riwayat kunjungan masa lalu tidak tersedia akibat anonimisasi, (3) model kuota 10% mengasumsikan durasi intervensi seragam. Subbab 4.1 juga membahas nilai kembar Isotonic yang menyebabkan pergeseran Precision@10% dari 0,3802 ke 0,3730. |
-| 13 | Apakah klaim serta kutipan mempunyai referensi yang dapat diverifikasi? | **Ya** | Seluruh 9 referensi menggunakan format IEEE lengkap dengan DOI yang dapat diakses. Metrik hasil eksperimen (ECE=0,0077, Precision@10%=38,02%, Lift=2,15x) dapat diverifikasi ulang dari `results/metrics.csv` di repositori. |
+| 8 | Apakah research question spesifik, jawabannya didukung hasil eksperimen? | **Ya** | RQ dirumuskan eksplisit di **Bab 1 (Pendahuluan)**. Jawaban didukung data kuantitatif di **Tabel 1** (11 skenario model) dan **Subbab 4.1** (pembuktian H1, H2, dan H3). |
+| 9 | Apakah literature review benar-benar menunjukkan gap atau hanya merangkum paper? | **Ya — menunjukkan gap** | **Bab 1** mengidentifikasi 3 kesenjangan spesifik dari 9 jurnal bereputasi [1]–[9] (kebocoran temporal, minimnya kuota kapasitas 5%–10%, pemisahan kalibrasi dan ambang operasional), selaras dengan **Matriks Sintesis 5 Kolom** (`docs/LITERATURE_MATRIX.md`). |
+| 10 | Apakah pembagian train/validation/test mencegah kebocoran data? | **Ya** | **Subbab 2.2** dan **Diagram Alir 1** mendokumentasikan protokol *chronological split* (70%/15%/15%) berurutan waktu setelah eliminasi `PatientId` & `AppointmentID`. `StandardScaler`, `OneHotEncoder`, *threshold*, dan kalibrator hanya di-*fit* pada Train/Val. |
+| 11 | Apakah eksperimen dapat diulang dari instruksi GitHub tanpa menebak parameter? | **Ya** | `README.md`, `requirements.txt`, `environment-freeze.txt`, `data/README.md`, skrip `src/run_baseline.py` & `src/run_experiments.py`, serta 3 notebook tereksekusi (`notebooks/`) mencantumkan perintah lengkap, parameter (`n_estimators=200`, `max_depth=12`, `min_samples_leaf=5`), dan `SEED=42`. |
+| 12 | Apakah Discussion membahas hasil yang tidak sesuai harapan dan limitations? | **Ya** | **Subbab 4.1** menjelaskan kegagalan total ambang 0,5 (`flagged rate` 0,0% pada RF) serta bergesernya *Precision@10%* *Isotonic* (0,3802 -> 0,3730) akibat nilai kembar. **Subbab 4.4** memaparkan 3 keterbatasan penelitian (rentang 6 pekan, ketiadaan riwayat pasien, asumsi durasi seragam). |
+| 13 | Apakah klaim serta kutipan mempunyai referensi yang dapat diverifikasi? | **Ya** | Seluruh 9 rujukan di **Daftar Pustaka** memakai format IEEE lengkap dengan DOI/arXiv yang dapat diakses. Seluruh angka performa pada **Tabel 1** cocok langsung dengan keluaran `results/metrics.csv`. |
 
 ---
 
 ## BAGIAN 2: LAPORAN SIMULASI PEER-REVIEW ARTIKEL ILMIAH
 
+> Setiap reviewer memberikan minimal **2 komentar mayor**, **2 komentar minor**, dan **1 rekomendasi yang dapat ditindaklanjuti** sesuai ketentuan Bab 8.2 Buku Petunjuk TTKI.
+
 ### Reviewer 1 (Spesialis Machine Learning dan Kalibrasi Probabilitas)
-**Rekomendasi:** *Accept with Minor Revisions*
+**Rekomendasi Keputusan:** *Accept with Minor Revisions*
 
 #### Komentar Umum:
-Naskah ini menyajikan metodologi penelitian yang sangat solid dan disiplin dalam menghindari kebocoran data (*zero data leakage*). Penggunaan pemisahan kronologis (*chronological split*: 70% Train, 15% Validation, 15% Test) dengan isolasi *preprocessor* dan kalibrator hanya pada data latih dan validasi patut diapresiasi, mengingat banyak literatur sebelumnya terjebak dalam pembagian data acak (*random split*). Penjelasan mengenai sifat matematis *Platt Scaling* yang monotonik ketat (menghasilkan urutan pemeringkatan risiko yang identik) adalah temuan penting yang sering disalahpahami dalam literatur terapan.
+Naskah menyajikan alur eksperimen *Machine Learning* yang disiplin dalam mencegah kebocoran data melalui *chronological split* (70%/15%/15%) serta isolasi penuh *preprocessor* dan kalibrator. Temuan bahwa *Platt Scaling* bersifat monotonik ketat sehingga metrik ranking kuota tetap invarian merupakan wawasan penting bagi implementasi praktis di sistem informasi kesehatan.
 
-#### Catatan Kritis dan Saran Perbaikan:
+#### Catatan Kritis:
+1. **[Mayor — R1-M1] Strategi Binning Kurva Kalibrasi vs Perhitungan ECE:** Penggunaan *uniform binning* pada diagram reliabilitas menyebabkan titik ekor probabilitas tinggi (> 0,6) anjlok akibat kelangkaan sampel (*sample sparsity*). Penulis wajib memastikan plot kurva kalibrasi memakai *quantile binning* (`strategy='quantile'`) serta menjelaskan secara jujur di naskah metode binning yang dipakai untuk angka ECE vs grafik kalibrasi.
+2. **[Mayor — R1-M2] Penanganan Nilai Kembar (*Tie-Breaking*) pada Isotonic Regression:** Fungsi bertangga pada *Isotonic Regression* memicu banyak probabilitas identik di batas kuota 10%. Naskah belum menjelaskan aturan pemutus nilai kembar (*tie-breaking*) sehingga ketertelusuran peringkat kurang terjamin.
+3. **[Minor — R1-m1] Pencantuman Rumus Matematis ECE:** Cantumkan rumus matematis *Expected Calibration Error* (ECE) di Subbab 2.5 agar definisi notasi $N_b$, $\text{acc}(b)$, dan $\text{conf}(b)$ jelas.
+4. **[Minor — R1-m2] Konsistensi Notasi Kuota ($k$) dan Reproducibility Notebook:** Jelaskan nilai pasti $k = 1.657$ (10% dari $N = 16.579$) pada definisi metrik maupun pembahasan, dan pastikan ketiga notebook Jupyter pada repositori sudah dieksekusi lengkap beserta outputnya.
 
-**Komentar Mayor 1 — Strategi Binning pada Kurva Kalibrasi:**
-Pada diagram reliabilitas, penggunaan binning seragam (*uniform binning*) rentan menyebabkan kurva anjlok ke angka nol pada ekor probabilitas tinggi (> 0,6) akibat kelangkaan data (*sample sparsity*). Pastikan naskah dan grafik secara eksplisit menggunakan strategi *quantile binning* (`strategy='quantile'`) agar setiap bin memiliki bobot sampel yang seimbang.
-
-**Komentar Mayor 2 — Penanganan Nilai Kembar pada Isotonic Regression:**
-Mohon dijelaskan secara eksplisit bagaimana aturan pemutus nilai kembar (*tie-breaking*) diimplementasikan ketika Isotonic Regression menghasilkan fungsi bertangga pada batas kuota 10%. Tanpa penjelasan ini, reproduksibilitas hasil tidak dapat dijamin.
-
-**Komentar Minor 1 — Klarifikasi Expected Calibration Error (ECE):**
-Sertakan rumus matematis ECE yang digunakan dalam naskah untuk menjamin ketertelusuran metodologis bagi pembaca yang ingin mereplikasi eksperimen.
+#### Rekomendasi yang Dapat Ditindaklanjuti (**R1-R1**):
+Perbarui **Subbab 2.5** untuk mencantumkan rumus ECE (Persamaan 2), membedakan secara jelas perhitungan *uniform binning* (`src/evaluation.py`) dengan visualisasi *quantile binning* (`Gambar 2`), serta mendokumentasikan mekanisme *deterministic tie-breaking* (`seed=42`, *jitter* $10^{-9}$). Jalankan pula seluruh `.ipynb` dan simpan output eksekusinya ke repositori GitHub sebelum rilis final.
 
 ---
 
 ### Reviewer 2 (Spesialis Informatika Medis dan Manajemen Pelayanan Kesehatan)
-**Rekomendasi:** *Accept with Minor Revisions*
+**Rekomendasi Keputusan:** *Accept with Minor Revisions*
 
 #### Komentar Umum:
-Penelitian ini memberikan kontribusi yang sangat praktis dan relevan bagi manajemen operasional fasilitas kesehatan. Menghubungkan penskoran risiko kecerdasan buatan dengan kuota kapasitas intervensi nyata staf klinik (10% janji temu teratas) adalah lompatan besar dari sekadar mengejar akurasi statistik teoretis. Perbandingan kontras antara optimasi F1 *unconstrained* (yang menandai ~50% pasien) dan *capacity-based threshold* (menandai ~10% pasien) sangat membuka wawasan mengenai kendala operasional klinik.
+Integrasi model prediktif dengan kendala kuota intervensi staf klinik (10% janji temu teratas) menjadikan penelitian ini jauh lebih aplikatif dibandingkan studi terdahulu yang hanya mengejar ROC-AUC atau optimasi F1 tanpa batas kapasitas.
 
-#### Catatan Kritis dan Saran Perbaikan:
+#### Catatan Kritis:
+1. **[Mayor — R2-M1] Kontekstualisasi Batas Maksimal (*Theoretical Ceiling*) Recall@10%:** Nilai *Recall@10%* sebesar 21,46% dapat dianggap rendah oleh pengelola rumah sakit apabila tidak dibandingkan terhadap batas atas teoretis matematis yang dapat dicapai oleh kuota 10% ($1.657 / 2.936 \approx 56,44\%$).
+2. **[Mayor — R2-M2] Audit Etika Variabel Sosio-Ekonomi (`Scholarship`) dan Non-Kausalitas `SMS_received`:** Penulis harus menegaskan bahwa variabel `SMS_received` dari data observasional tidak boleh diinterpretasikan secara kausal sebagai efek pengingat, serta memastikan variabel bantuan sosial (`Scholarship`) diaudit agar tidak memicu diskriminasi akses layanan kesehatan.
+3. **[Minor — R2-m1] Transparansi Keterbatasan Rentang Waktu Dataset:** Dataset hanya mencakup periode sekitar 6 pekan (April–Juni 2016); batasan *seasonal drift* harus dinyatakan jelas pada bagian keterbatasan.
+4. **[Minor — R2-m2] Asumsi Durasi Intervensi dan Urgensi Poli:** Model prioritisasi kuota 10% mengasumsikan seluruh janji temu berbiaya/berdurasi sama. Perlu penegasan keterbatasan terkait variasi spesialisasi poli dan rekomendasi pengembangannya.
 
-**Komentar Mayor 1 — Konteks Batas Maksimal Recall@10%:**
-Angka capaian Recall@10% sebesar 21,46% mungkin terkesan rendah bagi pembaca awam di bidang kesehatan. Penulis perlu mengontekstualisasikan angka ini dengan menghitung batas atas teoretis maksimal (*theoretical ceiling*) yang mungkin dicapai oleh kuota 10% (yaitu 1.657 / 2.936 ≈ 56,44%).
-
-**Komentar Mayor 2 — Aspek Etika dan Non-Kausalitas Notifikasi:**
-Variabel `SMS_received` dalam dataset observasional sering disalahartikan sebagai intervensi kausal. Penulis harus menegaskan batasan bahwa fitur ini tidak boleh dijadikan kesimpulan kausal. Selain itu, ulas implikasi etis penggunaan variabel bantuan sosial (`Scholarship`) agar model tidak digunakan untuk mendiskriminasi pasien rentan.
-
-**Komentar Minor 1 — Keterbatasan Rentang Waktu:**
-Dataset yang digunakan hanya mencakup rentang waktu sekitar 6 pekan. Mohon dokumentasikan hal ini secara transparan pada bagian *Limitations* beserta saran arah penelitian lanjutan.
+#### Rekomendasi yang Dapat Ditindaklanjuti (**R2-R1**):
+Tambahkan perhitungan *theoretical ceiling* Recall@10% sebagai **Persamaan (3)** di **Subbab 4.1**, buat **Subbab 4.3** khusus untuk Audit Keadilan Algoritmik dan Non-Kausalitas, serta uraikan keterbatasan rentang waktu 6 pekan dan asumsi durasi seragam pada **Subbab 4.4** beserta tindak lanjutnya pada **Subbab 5.2 (Saran Pengembangan)**.
 
 ---
 
-## BAGIAN 3: TABEL RESPONS PENULIS (RESPONSE TO REVIEWERS)
+## BAGIAN 3: TABEL RESPONS PENULIS (RESPONSE TO REVIEWERS — BAB 8.2)
 
-> Format sesuai rubrik Bab 8.2: komentar | keputusan revisi | lokasi perubahan | justifikasi.
-
-### Respons terhadap Reviewer 1
-
-| No. | Komentar Reviewer | Keputusan Revisi | Lokasi Perubahan dalam Naskah | Justifikasi |
+| Kode | Komentar & Rekomendasi Reviewer | Keputusan Revisi | Lokasi Perubahan | Justifikasi & Tindak Lanjut |
 |---|---|---|---|---|
-| R1-M1 | Binning seragam rentan memicu kurva kalibrasi anjlok ke nol pada probabilitas tinggi (>0,6). Disarankan menggunakan *quantile binning*. | **Diterima dan Direvisi** | Subbab 2.5 (keterangan metrik ECE); Gambar 2 (keterangan *quantile binning*); `notebooks/03_experiment.ipynb` | Kami sependapat sepenuhnya. Parameter `strategy='quantile'` telah diterapkan. Gambar 2 kini menampilkan 10 keranjang dengan bobot observasi seimbang. |
-| R1-M2 | Mekanisme *tie-breaking* pada Isotonic Regression di batas kuota 10% tidak dijelaskan, sehingga reproduksibilitas tidak terjamin. | **Diterima dan Direvisi** | Subbab 2.5 (paragraf akhir); Subbab 4.1 (pembahasan H2); `src/evaluation.py` | *Deterministic jitter* (10⁻⁹, seed=42) telah ditambahkan pada fungsi `precision_recall_at_k`. Penjelasan mekanisme ini ditambahkan pada Subbab 2.5 dan 4.1. |
-| R1-m1 | Rumus matematis ECE belum dicantumkan secara eksplisit dalam naskah. | **Diterima dan Direvisi** | Subbab 2.5 (Persamaan 2) | Rumus formal ECE = Σ (N_b / N) · |acc(b) − conf(b)| telah dicantumkan sebagai Persamaan (2) di Subbab 2.5. |
-
-### Respons terhadap Reviewer 2
-
-| No. | Komentar Reviewer | Keputusan Revisi | Lokasi Perubahan dalam Naskah | Justifikasi |
-|---|---|---|---|---|
-| R2-M1 | Recall@10% sebesar 21,46% perlu dikontekstualisasikan dengan batas atas teoretis maksimal agar tidak disalahpahami pembaca awam. | **Diterima dan Direvisi** | Subbab 4.1 (Pembuktian H3); Persamaan (3) | Perhitungan *theoretical ceiling* Recall_max = 1.657/2.936 ≈ 56,44% ditambahkan sebagai Persamaan (3). Capaian 21,46% diinterpretasikan sebagai 38,0% dari batas maksimal yang mungkin dicapai. |
-| R2-M2 | Fitur `SMS_received` tidak boleh diklaim kausal; variabel `Scholarship` perlu diaudit implikasi etisnya. | **Diterima dan Direvisi** | Subbab 4.3 (Audit Keadilan Algoritmik); Subbab 4.4 (Keterbatasan) | Subbab 4.3 menegaskan bahwa model berfungsi eksklusif sebagai alat alokasi pengingat suportif. Penegasan non-kausalitas `SMS_received` diperkuat di Subbab 4.4. |
-| R2-m1 | Keterbatasan rentang waktu dataset (~6 pekan) perlu didokumentasikan secara transparan. | **Diterima dan Direvisi** | Subbab 4.4 (Keterbatasan), Poin 1 | Keterbatasan rentang waktu 29 April – 8 Juni 2016 dicatat secara eksplisit di Subbab 4.4 poin 1, disertai saran pengembangan multi-tahun di Subbab 5.2. |
+| **R1-M1** | Perbedaan *uniform binning* vs *quantile binning* perlu dijelaskan dan plot kalibrasi wajib menggunakan `strategy='quantile'`. | **Diikuti (Diterima & Direvisi)** | **Subbab 2.5**, **Gambar 2**, dan `notebooks/03_experiment.ipynb` | Kurva kalibrasi pada Gambar 2 diperbarui memakai `strategy='quantile'` agar ekor probabilitas tinggi tidak anjlok semu; Subbab 2.5 menjelaskan jujur bahwa ECE numerik Tabel 1 dihitung dengan 10 keranjang seragam pada `src/evaluation.py`. |
+| **R1-M2** | Mekanisme pemutus nilai kembar (*tie-breaking*) pada Isotonic Regression belum dijelaskan. | **Diikuti (Diterima & Direvisi)** | **Subbab 2.5**, **Subbab 4.1**, dan `src/evaluation.py` | Mekanisme *deterministic tie-breaking* (*jitter* seragam $10^{-9}$, `seed=42`) pada `precision_recall_at_k` telah didokumentasikan eksplisit di Subbab 2.5 dan dibahas implikasinya pada Subbab 4.1. |
+| **R1-m1** | Rumus matematis *Expected Calibration Error* (ECE) belum tercantum di metodologi. | **Diikuti (Diterima & Direvisi)** | **Subbab 2.5 (Persamaan 2)** | Persamaan (2) $\text{ECE} = \sum_{b=1}^{B} \frac{N_b}{N} |\text{acc}(b) - \text{conf}(b)|$ ditambahkan lengkap dengan definisi variabelnya. |
+| **R1-m2 & R1-R1** | Jelaskan kuota $k=1.657$ ($N=16.579$) secara konsisten serta simpan output eksekusi seluruh Jupyter Notebook di GitHub. | **Diikuti (Diterima & Direvisi)** | **Subbab 2.4, 2.5, 3.4**, `notebooks/01–03.ipynb` | Notasi $k=1.657$ dan $N=16.579$ diseragamkan di seluruh naskah; ketiga notebook (`01_eda_audit`, `02_baseline`, `03_experiment`) dieksekusi penuh dan outputnya disimpan di repositori. |
+| **R2-M1** | Nilai Recall@10% (21,46%) perlu dikontekstualisasikan terhadap *theoretical ceiling*. | **Diikuti (Diterima & Direvisi)** | **Subbab 4.1 (Persamaan 3)** | Persamaan (3) $\text{Recall}_{\max} = 1.657/2.936 \approx 56,44\%$ ditambahkan; capaian 21,46% diinterpretasikan sebagai penguasaan **38,0%** dari batas atas matematis kuota 10%. |
+| **R2-M2** | Audit etika variabel `Scholarship` dan penegasan non-kausalitas `SMS_received`. | **Diikuti (Diterima & Direvisi)** | **Subbab 4.3** (*Audit Keadilan Algoritmik dan Non-Kausalitas*) | Ditambahkan subbab khusus yang menegaskan model hanya untuk alokasi pengingat suportif (bukan pembatalan sepihak) dan melarang klaim kausal pada `SMS_received`. |
+| **R2-m1** | Dokumentasikan keterbatasan rentang waktu dataset (~6 pekan). | **Diikuti (Diterima & Direvisi)** | **Subbab 4.4, Poin 1** | Keterbatasan periode 29 April – 8 Juni 2016 dicatat eksplisit beserta risiko *seasonal drift*. |
+| **R2-m2 & R2-R1** | Catat asumsi durasi intervensi seragam antar-poli dan usulkan tindak lanjut berbasis durasi/urgensi poli serta uji RCT. | **Diikuti sebagian pada Keterbatasan & Saran (Ditunda ke Future Work)** | **Subbab 4.4 Poin 3** dan **Subbab 5.2 Poin 2–3** | **Justifikasi:** Dataset publik Kaggle tidak memiliki variabel spesialisasi poli maupun durasi konsultasi medis, serta pengujian lapangan (RCT) berada di luar cakupan studi observasional 5 pekan ini. Oleh karena itu, keterbatasan asumsi seragam dicatat eksplisit di Subbab 4.4 dan dijadikan agenda *Future Work* di Subbab 5.2. |
 
 ---
 
-## BAGIAN 4: PERNYATAAN INTEGRITAS AKADEMIK DAN MATRIKS KONTRIBUSI KELOMPOK
+## BAGIAN 4: PERNYATAAN INTEGRITAS AKADEMIK, TRANSPARANSI AI, DAN MATRIKS KONTRIBUSI
 
-### Pernyataan Integritas Ilmiah
+### 4.1 Pernyataan Integritas Ilmiah (Academic Integrity Statement)
 Kami yang bertanda tangan di bawah ini menyatakan dengan sesungguhnya bahwa:
 1. Naskah artikel ilmiah dan seluruh kode sumber (*source code*) dalam repositori ini merupakan hasil karya orisinal kelompok kami, tanpa tindakan fabrikasi data, falsifikasi hasil eksperimen, maupun plagiarisme dalam bentuk apa pun.
-2. Seluruh kutipan, teori, ide, dan metode yang dirujuk dari karya orang lain telah disebutkan sumbernya secara jujur dan lengkap dalam Daftar Pustaka sesuai kaidah sitasi ilmiah standar IEEE.
-3. Dataset yang digunakan bersumber secara sah dari repositori publik Kaggle (*Medical Appointment No Shows*, lisensi CC0: Public Domain) dan dieksekusi secara mandiri (*reproducible*) tanpa manipulasi data buatan.
-4. Seluruh hasil evaluasi metrik dilaporkan apa adanya sesuai luaran komputasi pada *chronological split* (70% Train, 15% Validation, 15% Test) tanpa menyembunyikan hasil evaluasi yang kurang optimal.
+2. Seluruh kutipan, teori, ide, dan metode yang dirujuk dari karya orang lain telah disebutkan sumbernya secara jujur dan lengkap dalam Daftar Pustaka sesuai kaidah sitasi ilmiah standar IEEE, berdasarkan verifikasi langsung terhadap naskah primer/DOI asli.
+3. Dataset yang digunakan bersumber secara sah dari repositori publik Kaggle (*Medical Appointment No Shows*, lisensi CC0: Public Domain) dan dieksekusi secara mandiri (*reproducible*) tanpa manipulasi data buatan (*synthetic distortion*).
+4. Seluruh hasil evaluasi metrik dilaporkan apa adanya sesuai luaran komputasi pada *chronological split* (70% Train, 15% Validation, 15% Test) tanpa menyembunyikan hasil evaluasi yang kurang optimal (seperti kegagalan ambang 0,5 dan pergeseran *tie-breaking* *Isotonic*).
 
-### Matriks Distribusi Kontribusi Kelompok (Minggu 1 – 5)
+### 4.2 Transparansi Penggunaan Kecerdasan Buatan (Sesuai Bab 1 & Bab 3.5 Buku TTKI)
+Untuk menjamin akuntabilitas akademik sesuai pedoman mata kuliah TTKI:
+* **Alat yang Digunakan:** Scopus AI (penelusuran awal literatur ilmiah) serta asisten AI generatif (bantuan pemformatan teks, penyusunan skrip visualisasi/kode Python, dan penyuntingan bahasa Indonesia akademis).
+* **Batas Verifikasi Penulis:** Kelompok secara mandiri memverifikasi 9 dokumen PDF primer, menghitung ulang seluruh metrik secara lokal dari dataset asli Kaggle (`data/KaggleV2-May-2016.csv`), meninjau ketepatan kode anti-kebocoran data (`src/`), serta memvalidasi konsistensi seluruh angka pada naskah terhadap luaran `results/metrics.csv`. Seluruh tanggung jawab isi ilmiah berada sepenuhnya di tangan penulis.
+
+### 4.3 Matriks Distribusi Kontribusi Kelompok (Minggu 1 – 5)
 
 | Minggu | Aktivitas dan Luaran Proyek | Anggota 1 (Ketua / Lead ML) | Anggota 2 (Data & Evaluation) | Anggota 3 (Paper & Documentation) |
 |---|---|---|---|---|
-| **Minggu 1** | Penelusuran literatur, penyusunan matriks sintesis 9 jurnal bereputasi, perumusan Research Question & Hipotesis, penyusunan Proposal Lampiran A. | Memimpin perumusan RQ, hipotesis H1–H3, dan seleksi paper utama Toffaha (2025) & Gupta (2023). | Menelaah paper komparatif Carvalho (2026), Burlea (2026), dan Özcan (2025). | Menelaah paper Blythe (2025), Deina (2024), Oikonomidi (2023), Salazar (2022), dan memformat proposal Google Docs. |
+| **Minggu 1** | Penelusuran literatur, penyusunan matriks sintesis 9 jurnal bereputasi, perumusan Research Question & Hipotesis, penyusunan Proposal Lampiran A. | Memimpin perumusan RQ, hipotesis H1–H3, dan seleksi paper utama Toffaha (2025) & Gupta (2023). | Menelaah paper komparatif Carvalho (2026), Burlea (2026), dan Özcan (2025). | Menelaah paper Blythe (2025), Deina (2024), Oikonomidi (2023), Salazar (2022), dan memformat proposal & matriks CSV/XLSX. |
 | **Minggu 2** | Penyiapan repositori GitHub, audit kualitas data Kaggle, pembersihan anomali domain, *chronological split*, dan baseline LR & RF. | Merancang pipeline *chronological split* dan membangun modul `src/preprocessing.py`. | Melakukan audit anomali data (`Age < 0`, `lead < 0`), mengeksekusi `run_baseline.py`, dan notebook `01_eda_audit.ipynb`. | Menulis dokumentasi `README.md`, `data/README.md`, mengelola `.gitignore`, dan notebook `02_baseline.ipynb`. |
-| **Minggu 3** | Implementasi Skenario A (Threshold Tuning), Skenario B (Platt & Isotonic Calibration), Skenario C (Simulasi Kuota 10%), dan log `results/metrics.csv`. | Mengembangkan algoritma kalibrasi `src/calibration.py` (Platt Scaling & Isotonic Regression). | Mengembangkan metrik evaluasi `src/evaluation.py` (ECE, PR-AUC, Precision@10%, tie-breaking). | Menjalankan `run_experiments.py`, memvalidasi log `metrics.csv`, dan notebook `03_experiment.ipynb`. |
-| **Minggu 4** | Pembuatan grafik ilmiah resolusi 300 DPI (`figures/`), analisis mendalam, penulisan draf artikel ilmiah lengkap berformat IMRAD 6–8 halaman. | Menulis Bab Metodologi (Methods) dan Bab Pembahasan (Discussion: sifat invarian Platt vs Isotonic ties). | Menulis Bab Hasil (Results: Tabel 1), menganalisis kuota 10% dan *theoretical ceiling* Recall@10%. | Menulis Abstrak, Bab Pendahuluan (Introduction), Kesimpulan, dan menyusun Daftar Pustaka format IEEE. |
-| **Minggu 5** | Simulasi peer-review silang, perbaikan naskah (*response-to-review*), finalisasi artikel ilmiah siap cetak, audit etika, dan rilis final repositori. | Menanggapi masukan Reviewer 1 (kalibrasi & ECE), merevisi naskah dan mengunci seed repositori. | Menanggapi masukan Reviewer 2 (operasional klinik & Recall ceiling), melakukan audit keadilan demografis. | Mengompilasi dokumen Minggu 5 (lembar peer review, tabel respons, pernyataan integritas), memvalidasi repositori, rilis `v1.0.0`. |
+| **Minggu 3** | Implementasi Skenario A (Threshold Tuning), Skenario B (Platt & Isotonic Calibration), Skenario C (Simulasi Kuota 10%), dan log `results/metrics.csv`. | Mengembangkan algoritma kalibrasi `src/calibration.py` (Platt Scaling & Isotonic Regression). | Mengembangkan metrik evaluasi `src/evaluation.py` (ECE, PR-AUC, Precision@10%, tie-breaking). | Menjalankan `run_experiments.py`, memvalidasi log `metrics.csv`, dan eksekusi notebook `03_experiment.ipynb`. |
+| **Minggu 4** | Pembuatan grafik ilmiah resolusi 300 DPI (`figures/`), analisis mendalam, penulisan artikel ilmiah lengkap berformat IMRAD 6–8 halaman. | Menulis Bab Metodologi (Methods) dan Bab Pembahasan (Discussion: sifat invarian Platt vs Isotonic ties). | Menulis Bab Hasil (Results: Tabel 1), menganalisis kuota 10% dan *theoretical ceiling* Recall@10%. | Menulis Abstrak, Bab Pendahuluan (Introduction), Kesimpulan, Daftar Pustaka IEEE, dan penyuntingan tata letak 8 halaman. |
+| **Minggu 5** | Simulasi peer-review silang (Bab 8), tabel respons reviewer, finalisasi paket berkas Bab 10.1, audit etika/transparansi AI, dan rilis final repositori. | Menanggapi masukan Reviewer 1 (kalibrasi, binning ECE, & notebook outputs), merevisi naskah, dan mengunci seed. | Menanggapi masukan Reviewer 2 (Recall ceiling, audit etika, & keterbatasan), memverifikasi ulang keluaran kode. | Mengompilasi dokumen Minggu 5 (lembar review 8–13, tabel respons, integritas + transparansi AI), menyusun paket Bab 10.1, rilis `v1.0.0`. |
 
 ---
-*Surabaya, 29 November 2026*  
+*Surabaya, 1 Desember 2026*  
 *Kelompok Mahasiswa TTKI Topik P5 — Sarjana Terapan Teknik Informatika PENS*

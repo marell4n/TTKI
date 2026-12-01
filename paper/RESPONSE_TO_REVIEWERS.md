@@ -1,4 +1,4 @@
-# Dokumen Response to Reviewers (Tanggapan terhadap Masukan Reviewer)
+# Dokumen Response to Reviewers (Tanggapan terhadap Masukan Reviewer — Bab 8.2)
 
 **Mata Kuliah:** Tata Tulis Karya Ilmiah (TTKI) — Semester 5  
 **Program Studi:** Sarjana Terapan Teknik Informatika, Politeknik Elektronika Negeri Surabaya (PENS)  
@@ -7,37 +7,15 @@
 
 ---
 
-Penulis menyampaikan apresiasi dan rasa terima kasih yang mendalam kepada Dewan Reviewer atas evaluasi yang sangat konstruktif, mendalam, dan bernas. Seluruh catatan perbaikan telah kami akomodasi secara komprehensif pada naskah artikel ilmiah final dan repositori kode. Berikut adalah rincian tanggapan poin-demi-poin (*point-by-point response*):
+Penulis menyampaikan terima kasih kepada Reviewer 1 dan Reviewer 2 atas tinjauan konstruktif yang telah diberikan. Berikut adalah tabel respons formal sesuai format Rubrik Bab 8.2 (memuat komentar/rekomendasi, keputusan revisi, lokasi perubahan, dan justifikasi tindak lanjut):
 
----
-
-### Tanggapan terhadap Reviewer 1 (Machine Learning & Kalibrasi)
-
-#### Poin 1.1: Penggunaan Quantile Binning pada Kurva Kalibrasi
-* **Komentar Reviewer:** Penggunaan binning seragam (*uniform*) rentan memicu kurva kalibrasi anjlok ke angka nol pada probabilitas tinggi (>0,6) akibat kelangkaan sampel (*sample sparsity*). Disarankan menggunakan *quantile binning*.
-* **Tanggapan Penulis:** Kami sangat sependapat. Pada naskah final, kode eksperimen (`notebooks/03_experiment.ipynb` dan skrip visualisasi) telah dimutakhirkan dengan menerapkan parameter `strategy='quantile'`. Hasilnya, Gambar 3 kini menampilkan 10 keranjang probabilitas yang memiliki jumlah observasi seimbang, menghilangkan fenomena anjlok semu ke angka 0, dan membuktikan penurunan nilai ECE secara objektif dari 0,0262 ke 0,0077 (Platt Scaling) dan 0,0070 (Isotonic Regression).
-
-#### Poin 1.2: Penanganan Nilai Kembar (*Tie-Breaking*) pada Isotonic Regression
-* **Komentar Reviewer:** Mohon jelaskan penanganan nilai kembar pada fungsi bertangga Isotonic Regression di batas kuota 10%.
-* **Tanggapan Penulis:** Kami telah menambahkan mekanisme *deterministic tie-breaking* pada fungsi `precision_recall_at_k` di [src/evaluation.py](file:///c:/ttki/src/evaluation.py). Nilai *jitter* berbobot seragam mikro ($10^{-9}$) ditambahkan dengan seed terkunci (`seed=42`) untuk memastikan pemeringkatan deterministik dan stabil pada observasi bertangga. Penjelasan mengenai hal ini telah ditambahkan pada Subbab 2.5 dan Subbab 4.1.
-
-#### Poin 1.3: Rumus Matematis Expected Calibration Error (ECE)
-* **Komentar Reviewer:** Sertakan rumus matematis ECE yang digunakan dalam naskah.
-* **Tanggapan Penulis:** Rumus formal ECE telah dicantumkan secara eksplisit pada Subbab 2.5:
-  $$\text{ECE} = \sum_{b=1}^{B} \frac{N_b}{N} |\text{acc}(b) - \text{conf}(b)|$$
-
----
-
-### Tanggapan terhadap Reviewer 2 (Informatika Medis & Operasional Klinik)
-
-#### Poin 2.1: Kontekstualisasi Batas Maksimal (*Theoretical Ceiling*) Recall@10%
-* **Komentar Reviewer:** Nilai *Recall@10%* sebesar 21,46% perlu dikontekstualisasikan dengan batas atas teoretis maksimal agar tidak disalahpahami pembaca awam.
-* **Tanggapan Penulis:** Kami mengucapkan terima kasih atas masukan yang sangat tajam ini. Pada Subbab 4.1 (Pengujian Hipotesis H3), kami telah menguraikan perhitungan matematis batas atas teoretis: dengan kuota intervensi $k = 1.657$ janji temu dan total $2.936$ pasien mangkir aktual pada set Test, batas maksimum yang mungkin diraih adalah $1.657 / 2.936 \approx 56,44\%$. Dengan demikian, capaian model (21,46%) sejatinya telah berhasil menangkap **38,0% dari seluruh batas teoretis yang mungkin dicapai secara matematis**.
-
-#### Poin 2.2: Aspek Etika Algoritmik dan Non-Kausalitas Notifikasi SMS
-* **Komentar Reviewer:** Fitur `SMS_received` tidak boleh diklaim kausal, dan penggunaan variabel demografis rentan (`Scholarship`) harus diaudit implikasi etisnya.
-* **Tanggapan Penulis:** Penegasan non-kausalitas telah diperkuat pada Subbab 4.4 (*Limitations*). Kami menegaskan bahwa asosiasi `SMS_received` murni prediktif dan tidak boleh diinterpretasikan sebagai uji efikasi intervensi. Selain itu, Subbab 4.3 (*Fairness & Algorithmic Ethics*) telah ditambahkan untuk menegaskan bahwa model ini harus difungsikan secara eksklusif sebagai alat alokasi bantuan pengingat suportif, dan tidak boleh dijadikan dasar pembatalan sepihak atau pembatasan akses kesehatan bagi kelompok rentan.
-
-#### Poin 2.3: Dokumentasi Keterbatasan Rentang Waktu Dataset
-* **Komentar Reviewer:** Dokumentasikan keterbatasan rentang waktu observasi dataset (~6 pekan) secara transparan.
-* **Tanggapan Penulis:** Keterbatasan rentang waktu 29 April – 8 Juni 2016 telah dicatat secara jujur pada Subbab 4.4 poin 1, beserta saran penelitian lanjutan untuk menguji rekam medis multi-tahun guna menangkap dinamika musiman (*seasonal drift*).
+| Kode | Komentar & Rekomendasi Reviewer | Keputusan Revisi | Lokasi Perubahan | Justifikasi & Tindak Lanjut |
+|---|---|---|---|---|
+| **R1-M1** | Perbedaan *uniform binning* vs *quantile binning* perlu dijelaskan dan plot kalibrasi wajib menggunakan `strategy='quantile'`. | **Diikuti (Diterima & Direvisi)** | **Subbab 2.5**, **Gambar 2**, dan [03_experiment.ipynb](file:///c:/ttki/notebooks/03_experiment.ipynb) | Kurva kalibrasi pada Gambar 2 diperbarui memakai `strategy='quantile'` agar ekor probabilitas tinggi tidak anjlok semu; Subbab 2.5 menjelaskan jujur bahwa ECE numerik Tabel 1 dihitung dengan 10 keranjang seragam pada [src/evaluation.py](file:///c:/ttki/src/evaluation.py). |
+| **R1-M2** | Mekanisme pemutus nilai kembar (*tie-breaking*) pada Isotonic Regression belum dijelaskan. | **Diikuti (Diterima & Direvisi)** | **Subbab 2.5**, **Subbab 4.1**, dan [src/evaluation.py](file:///c:/ttki/src/evaluation.py) | Mekanisme *deterministic tie-breaking* (*jitter* seragam $10^{-9}$, `seed=42`) pada `precision_recall_at_k` telah didokumentasikan eksplisit di Subbab 2.5 dan dibahas implikasinya pada Subbab 4.1. |
+| **R1-m1** | Rumus matematis *Expected Calibration Error* (ECE) belum tercantum di metodologi. | **Diikuti (Diterima & Direvisi)** | **Subbab 2.5 (Persamaan 2)** | Persamaan (2) $\text{ECE} = \sum_{b=1}^{B} \frac{N_b}{N} |\text{acc}(b) - \text{conf}(b)|$ ditambahkan lengkap dengan definisi variabelnya. |
+| **R1-m2 & R1-R1** | Jelaskan kuota $k=1.657$ ($N=16.579$) secara konsisten serta simpan output eksekusi seluruh Jupyter Notebook di GitHub. | **Diikuti (Diterima & Direvisi)** | **Subbab 2.4, 2.5, 3.4**, `notebooks/01–03.ipynb` | Notasi $k=1.657$ dan $N=16.579$ diseragamkan di seluruh naskah; ketiga notebook (`01_eda_audit`, `02_baseline`, `03_experiment`) dieksekusi penuh dan outputnya disimpan di repositori. |
+| **R2-M1** | Nilai Recall@10% (21,46%) perlu dikontekstualisasikan terhadap *theoretical ceiling*. | **Diikuti (Diterima & Direvisi)** | **Subbab 4.1 (Persamaan 3)** | Persamaan (3) $\text{Recall}_{\max} = 1.657/2.936 \approx 56,44\%$ ditambahkan; capaian 21,46% diinterpretasikan sebagai penguasaan **38,0%** dari batas atas matematis kuota 10%. |
+| **R2-M2** | Audit etika variabel `Scholarship` dan penegasan non-kausalitas `SMS_received`. | **Diikuti (Diterima & Direvisi)** | **Subbab 4.3** (*Audit Keadilan Algoritmik dan Non-Kausalitas*) | Ditambahkan subbab khusus yang menegaskan model hanya untuk alokasi pengingat suportif (bukan pembatalan sepihak) dan melarang klaim kausal pada `SMS_received`. |
+| **R2-m1** | Dokumentasikan keterbatasan rentang waktu dataset (~6 pekan). | **Diikuti (Diterima & Direvisi)** | **Subbab 4.4, Poin 1** | Keterbatasan periode 29 April – 8 Juni 2016 dicatat eksplisit beserta risiko *seasonal drift*. |
+| **R2-m2 & R2-R1** | Catat asumsi durasi intervensi seragam antar-poli dan usulkan tindak lanjut berbasis durasi/urgensi poli serta uji RCT. | **Diikuti sebagian pada Keterbatasan & Saran (Ditunda ke Future Work)** | **Subbab 4.4 Poin 3** dan **Subbab 5.2 Poin 2–3** | **Justifikasi:** Dataset publik Kaggle tidak memiliki variabel spesialisasi poli maupun durasi konsultasi medis, serta pengujian lapangan (RCT) berada di luar cakupan studi observasional 5 pekan ini. Oleh karena itu, keterbatasan asumsi seragam dicatat eksplisit di Subbab 4.4 dan dijadikan agenda *Future Work* di Subbab 5.2. |

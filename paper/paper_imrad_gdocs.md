@@ -61,10 +61,10 @@ Dua model dasar dievaluasi: **Logistic Regression** (model linier terkalibrasi a
 * **Skenario C (Simulasi Alokasi Kuota 10%):** Memilih k = 1.657 pasien teratas pada Test set (10% \times 16.579) berdasarkan peringkat skor probabilitas terkalibrasi.
 
 ### 2.5 Metrik Evaluasi Berorientasi Kapasitas
-1. **Reliabilitas Kalibrasi:** *Brier Score* dan *Expected Calibration Error* (ECE) dengan 10 keranjang berbasis kuantil (*quantile binning*):
+1. **Reliabilitas Kalibrasi:** *Brier Score* dan *Expected Calibration Error* (ECE) dengan 10 keranjang seragam (*uniform binning* pada `src/evaluation.py`), sedangkan visualisasi kurva reliabilitas (Gambar 2) menggunakan *quantile binning* (`strategy='quantile'`) agar setiap titik bin tetap berimbang:
    Persamaan (2):  ECE = Σ (N_b / N) · |acc(b) - conf(b)|
 2. **Kinerja Prioritisasi Kuota Staf 10%:**
-   * Precision@10%: Proporsi pasien yang benar-benar mangkir dari 1.657 pasien yang diintervensi staf.
+   * Precision@10%: Proporsi pasien yang benar-benar mangkir dari 1.657 pasien teratas (*tie-breaking* deterministik `seed=42`, *jitter* 10^-9 untuk mengatasi nilai kembar *Isotonic*).
    * Recall@10%: Proporsi total kasus mangkir (dari 2.936 kasus) yang berhasil dijaring oleh kuota 10%.
    * Lift: Rasio perbandingan presisi model terhadap laju dasar (*base rate*) Test set (17,71%).
    * PR-AUC: Area di bawah kurva *Precision-Recall* sebagai metrik pemeringkatan global pada data tidak seimbang.
